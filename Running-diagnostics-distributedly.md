@@ -1,4 +1,3 @@
-# Running diagnostics distributedly
 ACME diagnostics can be ran distributedly on a cluster. This speeds up the diagnostics, making it run faster.
 
 ## Setup
