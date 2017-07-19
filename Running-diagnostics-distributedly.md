@@ -10,7 +10,6 @@ mkdir /p/cscratch/acme/shaheen2/.dask/
 cp ~/.dask/config.yaml /p/cscratch/acme/shaheen2/.dask/config.yml
 export DASK_CONFIG=/p/cscratch/acme/shaheen2/.dask/config.yml
 
-export PATH=/p/cscratch/acme/shaheen2/acme_diags_env/bin/:$PATH
 source /p/cscratch/acme/shaheen2/acme_diags_env/bin/activate /p/cscratch/acme/shaheen2/acme_diags_env
 dask-scheduler
 ```
@@ -19,7 +18,6 @@ dask-scheduler
 Go to each of the compute nodes and become root. Make sure that `/p/cscratch` is assessable to each node.
 Then run the following commands. **Remember to replace `SCHEDULER_ADDRESS` in the last command to the one shown when you run `dask-scheduler`**
 ```
-export PATH=/p/cscratch/acme/shaheen2/acme_diags_env/bin/:$PATH
 export DASK_CONFIG=/p/cscratch/acme/shaheen2/
 source /p/cscratch/acme/shaheen2/acme_diags_env/bin/activate /p/cscratch/acme/shaheen2/acme_diags_env
 srun dask-worker SCHEDULER_ADDRESS:8786
