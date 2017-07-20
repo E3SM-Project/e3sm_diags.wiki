@@ -29,6 +29,29 @@ srun dask-worker SCHEDULER_ADDRESS:8786
    ...
    distributed.worker - INFO - Trying to connect to scheduler: tcp://198.128.245.178:8786
    ```
+* When you start `dask-schduler`, are there workers created (`Starting worker ...`) like in the snippet below? If so, run `lsof | grep -E 'python2.7.*LISTEN'` and kill all of the Python processes listening on the localhost (those with `*:SOMEPORT`). **Do this with caution.**
+   ```
+   (acme_diags_env) shaheen2@shaheen2ml: dask-scheduler
+   distributed.scheduler - INFO - -----------------------------------------------
+   distributed.scheduler - INFO -   Scheduler at:  tcp://128.15.245.24:8786
+   distributed.scheduler - INFO -       bokeh at:              0.0.0.0:8787
+   distributed.scheduler - INFO -        http at:              0.0.0.0:9786
+   distributed.scheduler - INFO - Local Directory: /var/folders/nl/4tby_mh129g_95fj9dh6cgdh001nkh/T/scheduler-QMmVpu
+   distributed.scheduler - INFO - -----------------------------------------------
+   distributed.scheduler - INFO - Register tcp://128.15.245.24:50215
+   distributed.scheduler - INFO - Register tcp://128.15.245.24:50234
+   distributed.scheduler - INFO - Register tcp://128.15.245.24:50145
+   distributed.scheduler - INFO - Register tcp://128.15.245.24:50238
+   distributed.scheduler - INFO - Register tcp://128.15.245.24:50219
+   distributed.scheduler - INFO - Register tcp://128.15.245.24:49982
+   distributed.scheduler - INFO - Register tcp://128.15.245.24:50088
+   distributed.scheduler - INFO - Register tcp://128.15.245.24:50101
+   distributed.scheduler - INFO - Starting worker compute stream, tcp://128.15.245.24:50238
+   distributed.scheduler - INFO - Starting worker compute stream, tcp://128.15.245.24:50219
+   distributed.scheduler - INFO - Starting worker compute stream, tcp://128.15.245.24:49982
+   distributed.scheduler - INFO - Starting worker compute stream, tcp://128.15.245.24:50088
+   distributed.scheduler - INFO - Starting worker compute stream, tcp://128.15.245.24:50101
+   ```
 
 ## Creating the Anaconda environment (for developers)
 
