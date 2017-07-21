@@ -29,7 +29,7 @@ srun dask-worker SCHEDULER_ADDRESS:8786
    ...
    distributed.worker - INFO - Trying to connect to scheduler: tcp://198.128.245.178:8786
    ```
-* When you start `dask-schduler`, are there workers created (`Starting worker ...`) like in the snippet below? If so, run `lsof | grep -E 'python2.7.*LISTEN'` and kill all of the Python processes listening on the localhost (those with `*:SOMEPORT`). **Do this with caution.**
+* When you start `dask-schduler`, are there workers created (`Starting worker ...`) like in the snippet below? If so, run `lsof | grep -E 'python2.7.*LISTEN'` and kill all of the Python processes (with `kill -9 PID`) listening on the localhost (those with `*:SOMEPORT`). **Do this with caution.**
    ```
    (acme_diags_env) shaheen2@shaheen2ml: dask-scheduler
    distributed.scheduler - INFO - -----------------------------------------------
