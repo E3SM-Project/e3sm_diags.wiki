@@ -11,16 +11,16 @@ cp ~/.dask/config.yaml /p/cscratch/acme/shaheen2/.dask/config.yml
 export DASK_CONFIG=/p/cscratch/acme/shaheen2/.dask/config.yml
 
 source /p/cscratch/acme/shaheen2/acme_diags_env/bin/activate /p/cscratch/acme/shaheen2/acme_diags_env
-dask-scheduler
+dask-scheduler --host 10.10.10.1
 ```
 
 ### Setting up the compute nodes
 Go to each of the compute nodes and become root. Make sure that `/p/cscratch` is assessable to each node.
-Then run the following commands. **Remember to replace `SCHEDULER_ADDRESS` in the last command to the one shown when you run `dask-scheduler`**
+Then run the following commands.
 ```
 export DASK_CONFIG=/p/cscratch/acme/shaheen2/
 source /p/cscratch/acme/shaheen2/acme_diags_env/bin/activate /p/cscratch/acme/shaheen2/acme_diags_env
-srun dask-worker SCHEDULER_ADDRESS:8786
+srun dask-worker 10.10.10.1:8786
 ```
 ### Troubleshooting
 * If you get an error like the one below when running `dask-worker`, make sure you can `ping SCHEDULER_ADDRESS`. If not, contact your sysadmin.
