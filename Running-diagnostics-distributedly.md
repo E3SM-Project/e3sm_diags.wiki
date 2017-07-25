@@ -22,6 +22,8 @@ export DASK_CONFIG=/p/cscratch/acme/shaheen2/
 source /p/cscratch/acme/shaheen2/acme_diags_env/bin/activate /p/cscratch/acme/shaheen2/acme_diags_env
 srun dask-worker 10.10.10.1:8786
 ```
+
+You can even select the number of workers on your machine with something like `dask-worker 10.10.10.1:8786 --nprocs 4`
 ### Troubleshooting
 * If you get an error like the one below when running `dask-worker`, make sure you can `ping SCHEDULER_ADDRESS`. If not, contact your sysadmin.
    ```
