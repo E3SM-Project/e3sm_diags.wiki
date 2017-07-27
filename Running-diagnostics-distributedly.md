@@ -31,6 +31,24 @@ You can even select the number of workers on your machine with something like `d
    ...
    distributed.worker - INFO - Trying to connect to scheduler: tcp://198.128.245.178:8786
    ```
+* If after running the diagnostics and you eventually get an `IOError: [Errno 24] Too many open files` error on the worker or head nodes, follow the steps below **on all of the compute and head nodes**. For more detail, see the [actual answer on the Dask FAQs](http://distributed.readthedocs.io/en/latest/faq.html#too-many-open-file-descriptors)
+  * View the old soft and hard limits on open files
+    ```
+    # ulimit -Sn
+    # ulimit -Hn
+    ```
+  * Open `/etc/security/limits.conf` and add the following lines to increase the limit for root to something larger
+    ```
+    root soft nofile 8192
+    root hard nofile 20480
+    ```
+  * View the new soft and hard limits
+    ```
+    # exit
+    $ sudo su -
+    # ulimit -Sn
+    # ulimit -Hn
+    ```
 * When you start `dask-schduler`, are there workers created (`Starting worker ...`) like in the snippet below? If so, run `lsof | grep -E 'python2.7.*LISTEN'` and kill all of the Python processes (with `kill -9 PID`) listening on the localhost (those with `*:SOMEPORT`). **Do this with caution.**
    ```
    (acme_diags_env) shaheen2@shaheen2ml: dask-scheduler
