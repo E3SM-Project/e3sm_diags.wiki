@@ -6,10 +6,6 @@ ACME diagnostics can be ran distributedly on a cluster. This speeds up the diagn
 Go to the head node (`aims4` or `acme1`) and become root.
 Then run the following commands: 
 ```
-mkdir /p/cscratch/acme/shaheen2/.dask/
-cp ~/.dask/config.yaml /p/cscratch/acme/shaheen2/.dask/config.yml
-export DASK_CONFIG=/p/cscratch/acme/shaheen2/.dask/config.yml
-
 source /p/cscratch/acme/shaheen2/acme_diags_env/bin/activate /p/cscratch/acme/shaheen2/acme_diags_env
 dask-scheduler --host 10.10.10.1
 ```
@@ -18,13 +14,39 @@ dask-scheduler --host 10.10.10.1
 Go to each of the compute nodes and become root. Make sure that `/p/cscratch` is assessable to each node.
 Then run the following commands.
 ```
-export DASK_CONFIG=/p/cscratch/acme/shaheen2/
 source /p/cscratch/acme/shaheen2/acme_diags_env/bin/activate /p/cscratch/acme/shaheen2/acme_diags_env
 srun dask-worker 10.10.10.1:8786 --nthreads 1
 ```
 
 You can even select the number of workers on your machine with something like `dask-worker 10.10.10.1:8786 --nprocs 4 --nthreads 1`
-### Troubleshooting
+
+### Querying the scheduler
+Use `cdp-distrib` cli to interact with the scheduler and workers. You can do this even if you don't have access to the compute nodes. Just run `cdp-distrib SCHEDULER_ADDR:PORT -w`. Below is a sample output.
+
+```
+(/p/cscratch/acme/shaheen2/acme_diags_env) shaheen2@aims4:~$ cdp-distrib 10.10.10.1:8786 -w
+Scheduler 10.10.10.1:8786 has 12 workers attached to it
+
+Information about worker at greyworm1.llnl.gov(10.10.10.51):37188
+	name:		tcp://10.10.10.51:37188
+	ncores:		1
+	executing:	0
+	memory_limit:	10146302976.0
+	pid:		60292
+	last-task:	2017-07-28 16:35:43
+	last-seen:	2017-07-28 16:58:38
+
+Information about worker at greyworm1.llnl.gov(10.10.10.51):38710
+	name:		tcp://10.10.10.51:38710
+	ncores:		1
+	executing:	0
+	memory_limit:	10146302976.0
+	pid:		60290
+	last-task:	2017-07-28 16:35:46
+	last-seen:	2017-07-28 16:58:38
+```
+
+## Troubleshooting
 * If you get an error like the one below when running `dask-worker`, make sure you can `ping SCHEDULER_ADDRESS`. If not, contact your sysadmin.
    ```
    (/p/cscratch/acme/shaheen2/acme_diags_env) [root@greyworm1 ~]# dask-worker 198.128.245.178:8786
