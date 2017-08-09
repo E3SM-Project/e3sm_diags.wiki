@@ -7,6 +7,7 @@ Go to the head node (`aims4` or `acme1`) and become root.
 Then run the following commands: 
 ```
 source /p/cscratch/acme/shaheen2/acme_diags_env/bin/activate /p/cscratch/acme/shaheen2/acme_diags_env
+export UVCDAT_ANONYMOUS_LOG=False
 dask-scheduler --host 10.10.10.1
 ```
 
@@ -15,6 +16,7 @@ Go to each of the compute nodes and become root. Make sure that `/p/cscratch` is
 Then run the following commands.
 ```
 source /p/cscratch/acme/shaheen2/acme_diags_env/bin/activate /p/cscratch/acme/shaheen2/acme_diags_env
+export UVCDAT_ANONYMOUS_LOG=False
 srun dask-worker 10.10.10.1:8786 --nthreads 1
 ```
 
