@@ -17,10 +17,10 @@ Then run the following commands.
 ```
 source /p/cscratch/acme/shaheen2/acme_diags_env/bin/activate /p/cscratch/acme/shaheen2/acme_diags_env
 export UVCDAT_ANONYMOUS_LOG=False
-srun dask-worker 10.10.10.1:8786 --nthreads 1
+dask-worker 10.10.10.1:8786 -- procs NUM_WORKERS --nthreads 1
 ```
 
-You can even select the number of workers on your machine with something like `dask-worker 10.10.10.1:8786 --nprocs 4 --nthreads 1`
+You can select the number of workers on your machine with something like `dask-worker 10.10.10.1:8786 --nprocs 4 --nthreads 1`
 
 ### Querying the scheduler
 Use `cdp-distrib` cli to interact with the scheduler and workers. You can do this even if you don't have access to the compute nodes. Just run `cdp-distrib SCHEDULER_ADDR:PORT -w`. Below is a sample output.
