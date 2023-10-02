@@ -29,13 +29,31 @@ This is a general guide on how to refactor diagnostic sets. It will cover how to
    * For example, I used [`ex1.py`](https://github.com/E3SM-Project/e3sm_diags/blob/main/examples/ex1-model_ts-vs-model_ts/ex1.py) for refactoring the lat_lon set.
    * Additionally, I combine test scripts with VS Code's debugging capabilities to step through the code for real-time feedback. This results in an even more efficient development experience, compared to waiting for things to break or writing print/logger statements everywhere. Additionally, I use test scripts with VS Code's debugging capabilities for an even more efficient development experience.
 
-
-## Refactoring
+## The Refactoring Process
 [PR #677](https://github.com/E3SM-Project/e3sm_diags/pull/677) introduces refactored classes and utilities that can be used by other sets (e.g., `Class Dataset`). However, some sets might use unique functions that will need to be refactored as well.
 
-1. Look at this [`Google Doc`](https://docs.google.com/document/d/1JDTnJSCesDe55CG9EhFGGOCXOO8jwAs4-EVNzVd7UBw/edit#bookmark=id.3exx6ibw3z70) for an overview of diagnostic sets (e.g., core components for a set to refactor)
-2. Look at [PR #677](https://github.com/E3SM-Project/e3sm_diags/pull/677) to get an idea of code that was refactored
-3. If you write a refactored version of a function, try to write a unit test for it
+1. Look at this [`Google Doc`](https://docs.google.com/document/d/1JDTnJSCesDe55CG9EhFGGOCXOO8jwAs4-EVNzVd7UBw/edit#bookmark=id.3exx6ibw3z70) for an overview of each diagnostic set. Typically, each set consists of a driver, plotter, and viewer (e.g., 
+
+
+Here's my process for refactoring the lat_lon set ([PR #677](https://github.com/E3SM-Project/e3sm_diags/pull/677)):
+Core components: `lat_lon_driver.py`, `lat_lon_plot.py`, `default_viewer.py`.
+
+1. Analyze set's core components for any direct code or module imports that use CDAT 
+  - [(Example)](https://github.com/E3SM-Project/e3sm_diags/issues/658)
+2. Create new files that will store refactored versions of code 
+  - For example, `dataset_xr.py` is a refactored version of `dataset.py`
+3. Plan how you will refactor the CDAT portions
+4. If possible, write failing unit tests beforehand to cover edge cases
+5. Start implementing refactored code with Xarray/xCDAT (try reusing general utilities like `dataset_xr.Dataset` and `metrics.py`)
+  - If you are confident in writing cleaner code, try to. Sometimes legacy code is not written efficiently or is hard to understand.
+  - Otherwise just focus on refactoring core CDAT logic and write a TODO: statement to get back to refactoring later if possible.
+7. Run your test scripts to get feedback (recommended with VS Code's debugger)
+  - Read the stack trace, understand how new code is behaving, fix any issues
+8. Repeat all prior steps until the diagnostic set can produce metrics and plots
+9. Perform regression testing to compare results between this branch and `main`
+
+
+
 
 
 ## Unit Testing
