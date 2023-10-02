@@ -61,10 +61,13 @@ This testing is performed to ensure that the metrics produced by your refactored
 
 You will be using the `auxiliary_tools/issue-658-compare-metrics.py` script, which compares the `.json` of the dev branch against `main`. Overview of this script:
   1. Takes two paths for `.json` files, one for the dev branch and the other for `main`.
-  2. It compares the absolute 
-  3. Produce an Excel sheet listing the absolute and relative differences for the metrics of each variable
-  4. Pinpoint the highest differences (if any) and try debugging why this is happening (again VS Code really helps here).
-    - Absolute diff threshold 10^-e5 (0.00001) and relative diff threshold is 10^e-1 (>= 0.01, also >=1% in percentage terms)
+  2. Produces an Excel sheet listing the absolute and relative differences for the metrics of each variable
+    * Relative differences are more useful in most cases because it measures the SCALE of the difference in percentage term, rather than just a raw number.
+    * Absolute diff threshold 10^-e5 (0.00001) 
+    * Relative diff threshold is 10^e-1 (0.01 -> 1%)
+  3. Pinpoint the highest differences (if any) and try debugging why this is happening 
+    * Metric functions producing the same outputs?
+    * Are derived variables correct? 
    
 ## General Tips
 
