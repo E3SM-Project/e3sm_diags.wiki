@@ -42,16 +42,15 @@ Here's my process for refactoring the lat_lon set ([PR #677](https://github.com/
    * [Example outline](https://github.com/E3SM-Project/e3sm_diags/issues/658)
 3. Plan how you will refactor the CDAT portions
    * If possible, write failing unit tests beforehand to cover edge cases (test-driven development)
-4. For utility imports, create new files that will store refactored versions of code (if it doesn't exist already)
-   * For example, `dataset_xr.py` is a refactored version of `dataset.py`
-5. Start implementing refactored code with Xarray/xCDAT 
+4. Start implementing refactored code with Xarray/xCDAT 
    * Focus on CDAT logic first
    * Reuse general classes and utilities like `dataset_xr.Dataset` and functions in `metrics.py`, `io.py`, `regrid.py
-6. Clean up the implementations, if possible.
-   * Sometimes legacy code is not written optimally or is hard read/understand
-   * If you are not confident in rewriting cleaner code for an implementation, skip it for now. The codebase has minimal unit test coverage  which means it is easy to introduce unintentional behaviors, side-effects and/or regression
-   * Alternative: write a TODO: statement to get back to refactoring later if possible.
-6. Run your test scripts to get feedback (recommended with VS Code's debugger)
+   * If it doesn't already exist, create new files to store refactored version of code (e.g., `dataset_xr.py` for `dataset.py`)
+5. If possible and necessary, clean up additional implementation
+   * Sometimes legacy code is not written optimally or is hard to read/understand
+   * If you are not confident in rewriting cleaner code for an implementation, skip it for now. This can be risky to do since the codebase has minimal unit test coverage, which means it is easy to introduce incorrect behaviors, side-effects etc.
+   * Alternative: write a TODO: statement to get back to refactoring at a later time
+6. Run your test scripts to get feedback
    * Read the stack trace, understand how new code is behaving, fix any issues
    * **NOTE: Make sure to `python -m pip install .` if running via `python <script_name>.py` to get the latest code changes in your environment.** You don't need to do this if you're running with VS Code's Python interactive console and debugger because imports from the local package directory will take precedence.
 7. Repeat steps until the diagnostic set can produce metrics (`.json`) and plots (`.png`)
