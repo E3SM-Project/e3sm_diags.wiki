@@ -24,6 +24,10 @@ This is a general guide on how to refactor diagnostic sets. It will cover how to
     * `python -m pip install .`
     * This ensures supplementary files are installed (e.g., `.cfg` files).
     * **WARNING, if you make any changes to supplementary files AND/OR run e3sm_diags via CLI, you must repeat this command for those changes to be reflected in your environment.**
+5. Setup a test script(s) for the set you are refactoring
+   * Running a test script provides quicker feedback with your code. 
+   * For example, I used [`ex1.py`](https://github.com/E3SM-Project/e3sm_diags/blob/main/examples/ex1-model_ts-vs-model_ts/ex1.py) for refactoring the lat_lon set.
+   * Additionally, I combine test scripts with VS Code's debugging capabilities to step through the code for real-time feedback. This results in an even more efficient development experience, compared to waiting for things to break or writing print/logger statements everywhere. Additionally, I use test scripts with VS Code's debugging capabilities for an even more efficient development experience.
 
 
 ## Refactoring
@@ -41,3 +45,16 @@ This is a general guide on how to refactor diagnostic sets. It will cover how to
 It is really difficult to unit test an entire set from end-to-end, especially since there are no unit tests to start with.
 We are mainly relying on regression testing by comparing the metric outputs between diagnostic runs. 
 
+
+## General Tips
+
+### VS Code
+1. Follow this guide for getting started with [VS Code](https://xcdat.readthedocs.io/en/stable/contributing.html#get-started) with the recommended extensions. Also grab [Remote SSH](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-ssh) to use VS Code with remote machines via SSH.
+2. If you are using VS Code, open the `e3sm_diags.code-workspace` file which automatically configures VS Code for you.
+3. Create your mamba development environment (should be done already if you followed "Getting Started")
+4. Configure VS Code with your mamba environment
+   - https://code.visualstudio.com/docs/python/environments#_working-with-python-interpreters
+
+### Development and Debugging with VS Code
+VS Code offers the ability to [debug](https://code.visualstudio.com/Docs/editor/debugging) by stepping through the code stack in real-time.
+By installing the Python extension, you will automatically have access to this feature. I use this feature a lot with test scripts that call the e3sm_diags package.
