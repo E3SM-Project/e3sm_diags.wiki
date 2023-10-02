@@ -27,7 +27,7 @@ This is a general guide on how to refactor diagnostic sets. It will cover how to
 5. Setup a test script(s) for the set you are refactoring
    * Running a test script provides quicker feedback with your code. 
    * For example, I used [`ex1.py`](https://github.com/E3SM-Project/e3sm_diags/blob/main/examples/ex1-model_ts-vs-model_ts/ex1.py) for refactoring the lat_lon set.
-   * Additionally, I combine test scripts with VS Code's debugging capabilities to step through the code for real-time feedback. This results in an even more efficient development experience, compared to waiting for things to break or writing print/logger statements everywhere.
+   * Additionally, I combine test scripts with VS Code's debugging capabilities to step through the code for real-time feedback. This results in an even more efficient development experience, compared writing print/logger statements and waiting for a response.
 6. Create a draft pull request early using `cdat-migration-fy24` as the base branch
 
 ## The Refactoring Process
