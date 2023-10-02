@@ -40,12 +40,13 @@ Here's my process for refactoring the lat_lon set ([PR #677](https://github.com/
    * We'll figure out how to refactor the viewer at a later time in [#628](https://github.com/E3SM-Project/e3sm_diags/issues/628).
 2. Analyze the core components for any direct code or utility imports that use CDAT and make an outline
    * [Example outline](https://github.com/E3SM-Project/e3sm_diags/issues/658)
-3. Create new files that will store refactored versions of code (if it doesn't exist already)
-   * For example, `dataset_xr.py` is a refactored version of `dataset.py`
-4. Plan how you will refactor the CDAT portions
+3. Plan how you will refactor the CDAT portions
    * If possible, write failing unit tests beforehand to cover edge cases (test-driven development)
+4. Create new files that will store refactored versions of code (if it doesn't exist already)
+   * For example, `dataset_xr.py` is a refactored version of `dataset.py`
 5. Start implementing refactored code with Xarray/xCDAT 
-   * Reuse general classes and utilities like `dataset_xr.Dataset` and functions in `metrics.py`, `io.py`, `regrid.py`
+   * Focus new implementations for CDAT logic first
+   * Reuse general classes and utilities like `dataset_xr.Dataset` and functions in `metrics.py`, `io.py`, `regrid.py
 6. Clean up the implementations, if possible.
    * Sometimes legacy code is not written efficiently or is hard to understand.
    * Otherwise just focus on refactoring core CDAT logic and write a TODO: statement to get back to refactoring later if possible.
