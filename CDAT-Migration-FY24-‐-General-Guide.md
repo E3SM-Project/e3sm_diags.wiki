@@ -30,39 +30,41 @@ This is a general guide on how to refactor diagnostic sets. It will cover how to
    * Additionally, I combine test scripts with VS Code's debugging capabilities to step through the code for real-time feedback. This results in an even more efficient development experience, compared to waiting for things to break or writing print/logger statements everywhere. Additionally, I use test scripts with VS Code's debugging capabilities for an even more efficient development experience.
 
 ## The Refactoring Process
-[PR #677](https://github.com/E3SM-Project/e3sm_diags/pull/677) introduces refactored classes and utilities that can be used by other sets (e.g., `Class Dataset`). However, some sets might use unique functions that will need to be refactored as well.
-
-1. Look at this [`Google Doc`](https://docs.google.com/document/d/1JDTnJSCesDe55CG9EhFGGOCXOO8jwAs4-EVNzVd7UBw/edit#bookmark=id.3exx6ibw3z70) for an overview of each diagnostic set. Typically, each set consists of a driver, plotter, and viewer (e.g., 
-
 
 Here's my process for refactoring the lat_lon set ([PR #677](https://github.com/E3SM-Project/e3sm_diags/pull/677)):
-Core components: `lat_lon_driver.py`, `lat_lon_plot.py`, `default_viewer.py`.
 
-1. Analyze set's core components for any direct code or module imports that use CDAT 
-  - [(Example)](https://github.com/E3SM-Project/e3sm_diags/issues/658)
-2. Create new files that will store refactored versions of code 
-  - For example, `dataset_xr.py` is a refactored version of `dataset.py`
-3. Plan how you will refactor the CDAT portions
-4. If possible, write failing unit tests beforehand to cover edge cases
+1.  The core components of a set consist of a driver, plotter, viewer, and some utilities.
+  * Focus on the driver, plotter, and any utilities that need to be refactored first.
+  * Look at this [`Google Doc`](https://docs.google.com/document/d/1JDTnJSCesDe55CG9EhFGGOCXOO8jwAs4-EVNzVd7UBw/edit#bookmark=id.3exx6ibw3z70) for an overview of each diagnostic set.
+2. Analyze the core components for any direct code or utility imports that use CDAT
+   * [(Example)](https://github.com/E3SM-Project/e3sm_diags/issues/658)
+3. Create new files that will store refactored versions of code (if it doesn't exist already)
+   * For example, `dataset_xr.py` is a refactored version of `dataset.py`
+4. Plan how you will refactor the CDAT portions
+  * If possible, write failing unit tests beforehand to cover edge cases (test-driven development)
 5. Start implementing refactored code with Xarray/xCDAT (try reusing general utilities like `dataset_xr.Dataset` and `metrics.py`)
-  - If you are confident in writing cleaner code, try to. Sometimes legacy code is not written efficiently or is hard to understand.
-  - Otherwise just focus on refactoring core CDAT logic and write a TODO: statement to get back to refactoring later if possible.
-7. Run your test scripts to get feedback (recommended with VS Code's debugger)
-  - Read the stack trace, understand how new code is behaving, fix any issues
-8. Repeat all prior steps until the diagnostic set can produce metrics and plots
-9. Perform regression testing to compare results between this branch and `main`
+   * If you are confident in writing cleaner code, try to. Sometimes legacy code is not written efficiently or is hard to understand.
+   * Otherwise just focus on refactoring core CDAT logic and write a TODO: statement to get back to refactoring later if possible.
+6. Run your test scripts to get feedback (recommended with VS Code's debugger)
+   * Read the stack trace, understand how new code is behaving, fix any issues
+7. Repeat all prior steps until the diagnostic set can produce metrics and plots
 
+## Regression Testing
+Regression testing is performed after your refactored code is able to produce metrics and plots for the diagnostic set.
+`auxiliary_tools/issue-658-compare-metrics.py` compares the `.json` of the dev branch against `main`
 
-
-
-
-## Unit Testing
-
+Overview of this script:
+  1. Takes two paths for `.json` files, one for the dev branch and the other for `main`.
+  2. It compares the absolute 
+  3. Produce an Excel sheet listing the absolute and relative differences for the metrics of each variable
+  4. Pinpoint the highest differences (if any) and try debugging why this is happening (again VS Code really helps here).
+    - Absolute diff threshold 10^-e5 (0.00001) and relative diff threshold is 10^e-1 (>= 0.01, also >=1% in percentage terms)
+    
+  
 
 ## Regression Testing
 It is really difficult to unit test an entire set from end-to-end, especially since there are no unit tests to start with.
 We are mainly relying on regression testing by comparing the metric outputs between diagnostic runs. 
-
 
 ## General Tips
 
