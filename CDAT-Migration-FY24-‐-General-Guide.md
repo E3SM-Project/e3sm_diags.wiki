@@ -1,0 +1,42 @@
+#  CDAT Migration FY24 - General Guide
+
+**DRAFT**
+
+## Overview
+
+This is a general guide on how to refactor diagnostic sets. It will cover how to get started, how to refactor code (generally), and how to perform regression testing.
+
+* Project Tracker: https://github.com/orgs/E3SM-Project/projects/6?query=is%3Aopen+sort%3Aupdated-desc
+* Development Branch: `cdat-migration-fy24` 
+  * This branch stores all of the developmental work for this task. We will merge this branch progressively into `main` when sets are refactored and pass regression testing.
+
+## Getting Started
+
+1. Checkout the CDAT migration development branch
+    * `git checkout cdat-migration-fy24`
+2. Create a branch stemming from `cdat-migration-fy24`
+    * `git checkout -b refactor/<ISSUE#>-<SET-NAME>`
+    * Example: `git checkout -b refactor/658-lat-lon-set`
+3. Create the development conda environment for your branch
+    * `mamba env create -f conda-dev.yml -n e3sm_diags_dev_658`
+4. Install the local development version of `e3sm_diags`
+    * `python -m pip install .`
+    * This ensures supplementary files are installed (e.g., `.cfg` files).
+    * **WARNING, if you make any changes to supplementary files AND/OR run e3sm_diags via CLI, you must repeat this command for those changes to be reflected in your environment.**
+
+
+## Refactoring
+[PR #677](https://github.com/E3SM-Project/e3sm_diags/pull/677) introduces refactored classes and utilities that can be used by other sets (e.g., `Class Dataset`). However, some sets might use unique functions that will need to be refactored as well.
+
+1. Look at this [`Google Doc`](https://docs.google.com/document/d/1JDTnJSCesDe55CG9EhFGGOCXOO8jwAs4-EVNzVd7UBw/edit#bookmark=id.3exx6ibw3z70) for an overview of diagnostic sets (e.g., core components for a set to refactor)
+2. Look at [PR #677](https://github.com/E3SM-Project/e3sm_diags/pull/677) to get an idea of code that was refactored
+3. If you write a refactored version of a function, try to write a unit test for it
+
+
+## Unit Testing
+
+
+## Regression Testing
+It is really difficult to unit test an entire set from end-to-end, especially since there are no unit tests to start with.
+We are mainly relying on regression testing by comparing the metric outputs between diagnostic runs. 
+
