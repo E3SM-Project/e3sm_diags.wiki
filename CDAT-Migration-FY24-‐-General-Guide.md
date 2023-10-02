@@ -50,6 +50,7 @@ Here's my process for refactoring the lat_lon set ([PR #677](https://github.com/
 6. Clean up the implementations, if possible.
    * Sometimes legacy code is not written efficiently or is hard to understand.
    * Otherwise just focus on refactoring core CDAT logic and write a TODO: statement to get back to refactoring later if possible.
+   * This is risky if you are not confident in your implementation since the codebase has minimal unit test coverage (potential unintentional behaviors, side-effects or regression)
 6. Run your test scripts to get feedback (recommended with VS Code's debugger)
    * Read the stack trace, understand how new code is behaving, fix any issues
 7. Repeat all prior steps until the diagnostic set can produce metrics and plots
