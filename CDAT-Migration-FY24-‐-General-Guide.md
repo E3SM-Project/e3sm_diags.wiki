@@ -31,19 +31,22 @@ This is a general guide on how to refactor diagnostic sets. It will cover how to
 
 ## The Refactoring Process
 
+Look at this [`Google Doc`](https://docs.google.com/document/d/1JDTnJSCesDe55CG9EhFGGOCXOO8jwAs4-EVNzVd7UBw/edit#bookmark=id.3exx6ibw3z70) for an overview of each diagnostic set. 
+
 Here's my process for refactoring the lat_lon set ([PR #677](https://github.com/E3SM-Project/e3sm_diags/pull/677)):
 
-1.  The core components of a set consist of a driver, plotter, viewer, and some utilities.
-  * Focus on the driver, plotter, and any utilities that need to be refactored first.
-  * Look at this [`Google Doc`](https://docs.google.com/document/d/1JDTnJSCesDe55CG9EhFGGOCXOO8jwAs4-EVNzVd7UBw/edit#bookmark=id.3exx6ibw3z70) for an overview of each diagnostic set.
-2. Analyze the core components for any direct code or utility imports that use CDAT
-   * [(Example)](https://github.com/E3SM-Project/e3sm_diags/issues/658)
+1. The core components of a set consist of a driver, plotter, viewer, and some utilities.
+   * Focus on the driver, plotter, and any utilities that need to be refactored first.
+2. Analyze the core components for any direct code or utility imports that use CDAT and make an outline
+   * [Example outline](https://github.com/E3SM-Project/e3sm_diags/issues/658)
 3. Create new files that will store refactored versions of code (if it doesn't exist already)
    * For example, `dataset_xr.py` is a refactored version of `dataset.py`
 4. Plan how you will refactor the CDAT portions
-  * If possible, write failing unit tests beforehand to cover edge cases (test-driven development)
-5. Start implementing refactored code with Xarray/xCDAT (try reusing general utilities like `dataset_xr.Dataset` and `metrics.py`)
-   * If you are confident in writing cleaner code, try to. Sometimes legacy code is not written efficiently or is hard to understand.
+   * If possible, write failing unit tests beforehand to cover edge cases (test-driven development)
+5. Start implementing refactored code with Xarray/xCDAT 
+   * Reuse general classes and utilities like `dataset_xr.Dataset` and functions in `metrics.py`, `io.py`, `regrid.py`
+6. Clean up the implementations, if possible.
+   * Sometimes legacy code is not written efficiently or is hard to understand.
    * Otherwise just focus on refactoring core CDAT logic and write a TODO: statement to get back to refactoring later if possible.
 6. Run your test scripts to get feedback (recommended with VS Code's debugger)
    * Read the stack trace, understand how new code is behaving, fix any issues
