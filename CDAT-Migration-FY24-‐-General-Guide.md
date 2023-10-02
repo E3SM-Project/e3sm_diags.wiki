@@ -37,7 +37,7 @@ Look at this [`Google Doc`](https://docs.google.com/document/d/1JDTnJSCesDe55CG9
 Here's my process for refactoring the lat_lon set ([PR #677](https://github.com/E3SM-Project/e3sm_diags/pull/677)):
 
 1. The core components of a set consist of a driver, plotter, viewer, and some utilities.
-   * Focus on the driver, plotter, and any utilities that need to be refactored first.
+   * We'll figure out how to refactor the viewer at a later time in [#628](https://github.com/E3SM-Project/e3sm_diags/issues/628).
 2. Analyze the core components for any direct code or utility imports that use CDAT and make an outline
    * [Example outline](https://github.com/E3SM-Project/e3sm_diags/issues/658)
 3. Create new files that will store refactored versions of code (if it doesn't exist already)
