@@ -42,36 +42,31 @@ Here's my process for refactoring the lat_lon set ([PR #677](https://github.com/
    * [Example outline](https://github.com/E3SM-Project/e3sm_diags/issues/658)
 3. Plan how you will refactor the CDAT portions
    * If possible, write failing unit tests beforehand to cover edge cases (test-driven development)
-4. Create new files that will store refactored versions of code (if it doesn't exist already)
+4. For utility imports, create new files that will store refactored versions of code (if it doesn't exist already)
    * For example, `dataset_xr.py` is a refactored version of `dataset.py`
 5. Start implementing refactored code with Xarray/xCDAT 
-   * Focus new implementations for CDAT logic first
+   * Focus on CDAT logic first
    * Reuse general classes and utilities like `dataset_xr.Dataset` and functions in `metrics.py`, `io.py`, `regrid.py
 6. Clean up the implementations, if possible.
-   * Sometimes legacy code is not written efficiently or is hard to understand.
-   * Otherwise just focus on refactoring core CDAT logic and write a TODO: statement to get back to refactoring later if possible.
-   * This is risky if you are not confident in your implementation since the codebase has minimal unit test coverage (potential unintentional behaviors, side-effects or regression)
+   * Sometimes legacy code is not written optimally or is hard read/understand
+   * If you are not confident in rewriting cleaner code for an implementation, skip it for now. The codebase has minimal unit test coverage  which means it is easy to introduce unintentional behaviors, side-effects and/or regression
+   * Alternative: write a TODO: statement to get back to refactoring later if possible.
 6. Run your test scripts to get feedback (recommended with VS Code's debugger)
    * Read the stack trace, understand how new code is behaving, fix any issues
-7. Repeat all prior steps until the diagnostic set can produce metrics and plots
+   * **NOTE: Make sure to `python -m pip install .` if running via `python <script_name>.py` to get the latest code changes in your environment.** You don't need to do this if you're running with VS Code's Python interactive console and debugger because imports from the local package directory will take precedence.
+7. Repeat steps until the diagnostic set can produce metrics (`.json`) and plots (`.png`)
 
 ## Regression Testing
-Regression testing is performed after your refactored code is able to produce metrics and plots for the diagnostic set.
-`auxiliary_tools/issue-658-compare-metrics.py` compares the `.json` of the dev branch against `main`
+After your refactored code is able to produce metrics and plots for the diagnostic set, you will perform regression testing.
+This testing is performed to ensure that the metrics produced by your refactored code is reasonably close to the original code from the `main` branch.
 
-Overview of this script:
+You will be using the `auxiliary_tools/issue-658-compare-metrics.py` script, which compares the `.json` of the dev branch against `main`. Overview of this script:
   1. Takes two paths for `.json` files, one for the dev branch and the other for `main`.
   2. It compares the absolute 
   3. Produce an Excel sheet listing the absolute and relative differences for the metrics of each variable
   4. Pinpoint the highest differences (if any) and try debugging why this is happening (again VS Code really helps here).
     - Absolute diff threshold 10^-e5 (0.00001) and relative diff threshold is 10^e-1 (>= 0.01, also >=1% in percentage terms)
-    
-  
-
-## Regression Testing
-It is really difficult to unit test an entire set from end-to-end, especially since there are no unit tests to start with.
-We are mainly relying on regression testing by comparing the metric outputs between diagnostic runs. 
-
+   
 ## General Tips
 
 ### VS Code
