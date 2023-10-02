@@ -6,8 +6,9 @@
 
 This is a general guide on how to refactor diagnostic sets. It will cover how to get started, how to refactor code (generally), and how to perform regression testing.
 
-* Project Tracker: https://github.com/orgs/E3SM-Project/projects/6?query=is%3Aopen+sort%3Aupdated-desc
-* Development Branch: `cdat-migration-fy24` 
+* [GitHub Project Tracker](https://github.com/orgs/E3SM-Project/projects/6?query=is%3Aopen+sort%3Aupdated-desc)
+  * This project tracker is used to map out progress and milestones.
+* Root Development Branch: [cdat-migration-fy24](https://github.com/E3SM-Project/e3sm_diags/tree/cdat-migration-fy24) 
   * This branch stores all of the developmental work for this task. We will merge this branch progressively into `main` when sets are refactored and pass regression testing.
 
 ## Getting Started
