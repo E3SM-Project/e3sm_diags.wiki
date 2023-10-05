@@ -34,8 +34,6 @@ This is a general guide on how to refactor diagnostic sets. It will cover how to
 
 Look at this [`Google Doc`](https://docs.google.com/document/d/1JDTnJSCesDe55CG9EhFGGOCXOO8jwAs4-EVNzVd7UBw/edit#bookmark=id.3exx6ibw3z70) for an overview of each diagnostic set. 
 
-Here's my process for refactoring the lat_lon set ([PR #677](https://github.com/E3SM-Project/e3sm_diags/pull/677)):
-
 1. The core components of a set consist of a driver, plotter, viewer, and some utilities.
    * We'll figure out how to refactor the viewer at a later time in [#628](https://github.com/E3SM-Project/e3sm_diags/issues/628).
 2. Analyze the core components for any direct code or utility imports that use CDAT and make an outline
@@ -44,6 +42,7 @@ Here's my process for refactoring the lat_lon set ([PR #677](https://github.com/
    * If possible, write failing unit tests beforehand to cover edge cases (test-driven development)
 4. Start implementing refactored code with Xarray/xCDAT 
    * Focus on CDAT logic first
+   * Refer to the lat_lon set ([PR #677](https://github.com/E3SM-Project/e3sm_diags/pull/677)) for some guidance
    * Reuse general classes and utilities like `dataset_xr.Dataset` and functions in `metrics.py`, `io.py`, `regrid.py`
    * If it doesn't already exist, create new files to store refactored version of code (e.g., `dataset_xr.py` for `dataset.py`)
 5. If possible and necessary, clean up additional implementation
