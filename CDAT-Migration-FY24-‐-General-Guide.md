@@ -44,11 +44,11 @@ Here's my process for refactoring the lat_lon set ([PR #677](https://github.com/
    * If possible, write failing unit tests beforehand to cover edge cases (test-driven development)
 4. Start implementing refactored code with Xarray/xCDAT 
    * Focus on CDAT logic first
-   * Reuse general classes and utilities like `dataset_xr.Dataset` and functions in `metrics.py`, `io.py`, `regrid.py
+   * Reuse general classes and utilities like `dataset_xr.Dataset` and functions in `metrics.py`, `io.py`, `regrid.py`
    * If it doesn't already exist, create new files to store refactored version of code (e.g., `dataset_xr.py` for `dataset.py`)
 5. If possible and necessary, clean up additional implementation
    * Sometimes legacy code is not written optimally or is hard to read/understand
-   * If you are not confident in rewriting cleaner code for an implementation, skip it for now. This can be risky to do since the codebase has minimal unit test coverage, which means it is easy to introduce incorrect behaviors, side-effects etc.
+   * If you are not confident in rewriting cleaner code for an implementation, skip it for now. Additional refactoring can be risky because there is minimal unit test coverage (easy to unknowingly introduce incorrect behaviors, side-effects, etc.)
    * Alternative: write a TODO: statement to get back to refactoring at a later time
 6. Run your test scripts to get feedback
    * Read the stack trace, understand how new code is behaving, fix any issues
@@ -56,8 +56,8 @@ Here's my process for refactoring the lat_lon set ([PR #677](https://github.com/
 7. Repeat steps until the diagnostic set can produce metrics (`.json`) and plots (`.png`)
 
 ## Regression Testing
-After your refactored code is able to produce metrics and plots for the diagnostic set, you will perform regression testing.
-This testing is performed to ensure that the metrics produced by your refactored code is reasonably close to the original code from the `main` branch.
+Regression testing is performed after your refactored code is able to produce metrics and plots for the diagnostic set. Regression testing ensures that a diagnostic set's metrics produced by your branch's refactored code is _reasonably_ close to `main`
+
 
 You will be using the `auxiliary_tools/issue-658-compare-metrics.py` script, which compares the `.json` of the dev branch against `main`. Overview of this script:
   1. Takes two paths for `.json` files, one for the dev branch and the other for `main`.
