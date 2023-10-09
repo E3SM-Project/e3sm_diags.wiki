@@ -29,16 +29,14 @@ This is a general guide on how to refactor diagnostic sets. It will cover how to
 ## Refactoring
 ### 1. Refactor CDAT Logic
 
-Objective: Get the refactored code to successfully produce metrics `.json` and `.png` files
-
-Steps:
+**Objective: Refactor CDAT logic with Xarray/xCDAT and successfully produce metrics `.json` and `.png` files**
 
 1. Find the description of the diagnostic set you will be refactoring [here](https://docs.google.com/document/d/1JDTnJSCesDe55CG9EhFGGOCXOO8jwAs4-EVNzVd7UBw/edit#bookmark=id.3exx6ibw3z70).
-  * The core components of a set consist of a driver, plotter, viewer, and some utilities.
-  * We'll figure out how to refactor the viewer at a later time in [#628](https://github.com/E3SM-Project/e3sm_diags/issues/628).
-2. Analyze the core components for any direct code or utility imports that use CDAT and make an outline
+   * The core components of a set consist of a driver, plotter, viewer, and some utilities.
+   * We'll figure out how to refactor the viewer at a later time in [#628](https://github.com/E3SM-Project/e3sm_diags/issues/628).
+2. (RECOMMENDED) Analyze the core components for any direct code or utility imports that use CDAT and make an outline
    * [Example outline](https://github.com/E3SM-Project/e3sm_diags/issues/658)
-3. Plan how you will refactor the CDAT portions
+3. (RECOMMENDED) Plan how you will refactor the CDAT portions
    * If possible, write failing unit tests beforehand to cover edge cases (test-driven development)
 4. Start refactoring CDAT logic with Xarray/xCDAT 
    * Refer to the lat_lon set ([PR #677](https://github.com/E3SM-Project/e3sm_diags/pull/677)) for some guidance
@@ -69,7 +67,7 @@ ALTERNATIVE: Write a `TODO: ...` statement
 ### 3. Regression testing 
 _(This section is a work-in-progress)_
 
-Objective: Regression testing is performed to ensure that a diagnostic set's metrics produced by your branch's refactored code is _reasonably_ close to `main`
+**Objective: Regression testing is performed to ensure that a diagnostic set's metrics produced by your branch's refactored code is _reasonably_ close to `main`**
 
 You will be using the `auxiliary_tools/issue-658-compare-metrics.py` script, which compares the `.json` of the dev branch against `main`. Overview of this script:
   1. Takes two paths for `.json` files, one for the dev branch and the other for `main`.
