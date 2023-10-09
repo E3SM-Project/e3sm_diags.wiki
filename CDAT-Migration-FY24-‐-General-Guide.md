@@ -31,24 +31,23 @@ This is a general guide on how to refactor diagnostic sets. It will cover how to
 
 Objective: Get the refactored code to successfully produce metrics `.json` and `.png` files
 
-* [`Google Doc`](https://docs.google.com/document/d/1JDTnJSCesDe55CG9EhFGGOCXOO8jwAs4-EVNzVd7UBw/edit#bookmark=id.3exx6ibw3z70) with an overview of each diagnostic set. 
-  * The core components of a set consist of a driver, plotter, viewer, and some utilities.
-  * We'll figure out how to refactor the viewer at a later time in [#628](https://github.com/E3SM-Project/e3sm_diags/issues/628).
-
 Steps:
 
-1. Analyze the core components for any direct code or utility imports that use CDAT and make an outline
+1. Find the description of the diagnostic set you will be refactoring [here](https://docs.google.com/document/d/1JDTnJSCesDe55CG9EhFGGOCXOO8jwAs4-EVNzVd7UBw/edit#bookmark=id.3exx6ibw3z70).
+  * The core components of a set consist of a driver, plotter, viewer, and some utilities.
+  * We'll figure out how to refactor the viewer at a later time in [#628](https://github.com/E3SM-Project/e3sm_diags/issues/628).
+2. Analyze the core components for any direct code or utility imports that use CDAT and make an outline
    * [Example outline](https://github.com/E3SM-Project/e3sm_diags/issues/658)
-2. Plan how you will refactor the CDAT portions
+3. Plan how you will refactor the CDAT portions
    * If possible, write failing unit tests beforehand to cover edge cases (test-driven development)
-3. Start refactoring CDAT logic with Xarray/xCDAT 
+4. Start refactoring CDAT logic with Xarray/xCDAT 
    * Refer to the lat_lon set ([PR #677](https://github.com/E3SM-Project/e3sm_diags/pull/677)) for some guidance
    * Reuse general classes and utilities like `dataset_xr.Dataset` and functions in `metrics.py`, `io.py`, `regrid.py`
    * If it doesn't already exist, create new files to store refactored version of code (e.g., `dataset_xr.py` for `dataset.py`)
-4. Run your test scripts to get feedback
+5. Run your test scripts to get feedback
    * Read the stack trace, understand how new code is behaving, fix any issues
    * **NOTE: Make sure to `python -m pip install .` if running via `python <script_name>.py` to get the latest code changes in your environment.** You don't need to do this if you're running with VS Code's Python interactive console and debugger because imports from the local package directory will take precedence.
-5. Repeat steps until the diagnostic set can produce metrics (`.json`) and plots (`.png`)
+6. Repeat steps until the diagnostic set can produce metrics (`.json`) and plots (`.png`)
 
 ### 2. Clean up and refactor some more
 
