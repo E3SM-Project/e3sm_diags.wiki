@@ -91,6 +91,6 @@ You will be using the `auxiliary_tools/issue-658-compare-metrics.py` script, whi
 
 ### Efficient Development and Debugging with VS Code
 VS Code offers the ability to [debug](https://code.visualstudio.com/Docs/editor/debugging) by stepping through the code stack in real-time.
-By installing the [Python extension](https://code.visualstudio.com/docs/languages/python), you will automatically have access to this feature. I use this feature a lot with test scripts that call the e3sm_diags package.
+By installing the [Python extension](https://code.visualstudio.com/docs/languages/python), you will automatically have access to this feature. I use this feature extensively to develop and debug `e3sm_diags` using test scripts.
 
 ![VS Code debugger](https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fdevblogs.microsoft.com%2Fpython%2Fwp-content%2Fuploads%2Fsites%2F12%2F2019%2F09%2FJustMyCodeJupyterDebug.gif&f=1&nofb=1&ipt=ba4d01054d27c2e162e3a0ad799e372b3f69de89ba115c3579f8511785553366&ipo=images)
