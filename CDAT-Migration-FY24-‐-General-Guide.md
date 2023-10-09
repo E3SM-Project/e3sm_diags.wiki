@@ -54,7 +54,7 @@ Objective: Implement readable and maintainable code that makes writing unit test
 1. Refactor sub-optimal or hard to understand code 
    * Excessive for loops, repeated logic
 2. Break up large functions into smaller, maintainable functions 
-3. Write unit tests for refactored code, if possible 
+3. Write/fix unit tests for refactored code, if possible 
    * `/tests/e3sm_diags` stores unit tests `.py` files
    * `pytest` command runs unit tests and generated code coverage report (`tests_coverage_report/`)
 
