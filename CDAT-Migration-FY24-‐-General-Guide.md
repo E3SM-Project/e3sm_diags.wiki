@@ -1,5 +1,3 @@
-#  CDAT Migration FY24 - General Guide
-
 ## Overview
 
 This is a general guide on how to refactor diagnostic sets. It will cover how to get started, how to refactor code (generally), and how to perform regression testing.
