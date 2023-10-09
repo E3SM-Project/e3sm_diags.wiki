@@ -49,7 +49,7 @@ This is a general guide on how to refactor diagnostic sets. It will cover how to
 
 ### 2. Clean up and refactor some more
 
-Objective: Implement readable and maintainable code that makes writing unit tests easier
+**Objective: Implement readable, maintainable, and testable code**
 
 1. Refactor sub-optimal or hard to understand code 
    * Excessive for loops, repeated logic
