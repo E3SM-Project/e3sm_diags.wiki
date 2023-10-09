@@ -60,7 +60,7 @@ Objective: Implement readable and maintainable code that makes writing unit test
    * `/tests/e3sm_diags` stores unit tests `.py` files
    * `pytest` command runs unit tests and generated code coverage report (`tests_coverage_report/`)
 
-**ALTERNATIVE: Write a `TODO: ...` statement **
+ALTERNATIVE: Write a `TODO: ...` statement 
    * Get back to refactoring at a later time
    * If you are not confident in rewriting cleaner code for an implementation, skip it for now. 
    * Additional refactoring can be risky because there is minimal unit test coverage (easy to unknowingly introduce incorrect behaviors, side-effects, etc.)
