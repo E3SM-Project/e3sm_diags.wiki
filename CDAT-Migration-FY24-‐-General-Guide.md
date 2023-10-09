@@ -26,7 +26,10 @@ This is a general guide on how to refactor diagnostic sets. It will cover how to
    * Additionally, I combine test scripts with VS Code's debugging capabilities to step through the code for real-time feedback. This results in an even more efficient development experience, compared writing print/logger statements and waiting for a response.
 6. Create a draft pull request early using `cdat-migration-fy24` as the base branch
 
-## Refactoring
+## Refactoring a Diagnostic Set
+
+There are three steps in this process: 1. Refactor CDAT Logic, 2. Clean up and Refactor Some More, 3. Regression Testing.
+
 ### 1. Refactor CDAT Logic
 
 **Objective: Refactor CDAT logic with Xarray/xCDAT and successfully produce metrics `.json` and `.png` files**
