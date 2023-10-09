@@ -28,33 +28,50 @@ This is a general guide on how to refactor diagnostic sets. It will cover how to
    * Additionally, I combine test scripts with VS Code's debugging capabilities to step through the code for real-time feedback. This results in an even more efficient development experience, compared writing print/logger statements and waiting for a response.
 6. Create a draft pull request early using `cdat-migration-fy24` as the base branch
 
-## The Refactoring Process
+## 1. Refactor CDAT Logic
 
-Look at this [`Google Doc`](https://docs.google.com/document/d/1JDTnJSCesDe55CG9EhFGGOCXOO8jwAs4-EVNzVd7UBw/edit#bookmark=id.3exx6ibw3z70) for an overview of each diagnostic set. 
+Objective: Get the refactored code to successfully produce metrics `.json` and `.png` files
 
-1. The core components of a set consist of a driver, plotter, viewer, and some utilities.
-   * We'll figure out how to refactor the viewer at a later time in [#628](https://github.com/E3SM-Project/e3sm_diags/issues/628).
-2. Analyze the core components for any direct code or utility imports that use CDAT and make an outline
+* [`Google Doc`](https://docs.google.com/document/d/1JDTnJSCesDe55CG9EhFGGOCXOO8jwAs4-EVNzVd7UBw/edit#bookmark=id.3exx6ibw3z70) with an overview of each diagnostic set. 
+  * The core components of a set consist of a driver, plotter, viewer, and some utilities.
+  * We'll figure out how to refactor the viewer at a later time in [#628](https://github.com/E3SM-Project/e3sm_diags/issues/628).
+
+Steps:
+
+1. Analyze the core components for any direct code or utility imports that use CDAT and make an outline
    * [Example outline](https://github.com/E3SM-Project/e3sm_diags/issues/658)
-3. Plan how you will refactor the CDAT portions
+2. Plan how you will refactor the CDAT portions
    * If possible, write failing unit tests beforehand to cover edge cases (test-driven development)
-4. Start implementing refactored code with Xarray/xCDAT 
-   * Focus on CDAT logic first
+3. Start refactoring CDAT logic with Xarray/xCDAT 
    * Refer to the lat_lon set ([PR #677](https://github.com/E3SM-Project/e3sm_diags/pull/677)) for some guidance
    * Reuse general classes and utilities like `dataset_xr.Dataset` and functions in `metrics.py`, `io.py`, `regrid.py`
    * If it doesn't already exist, create new files to store refactored version of code (e.g., `dataset_xr.py` for `dataset.py`)
-5. If possible and necessary, clean up additional implementation
-   * Sometimes legacy code is not written optimally or is hard to read/understand
-   * If you are not confident in rewriting cleaner code for an implementation, skip it for now. Additional refactoring can be risky because there is minimal unit test coverage (easy to unknowingly introduce incorrect behaviors, side-effects, etc.)
-   * Alternative: write a TODO: statement to get back to refactoring at a later time
-6. Run your test scripts to get feedback
+4. Run your test scripts to get feedback
    * Read the stack trace, understand how new code is behaving, fix any issues
    * **NOTE: Make sure to `python -m pip install .` if running via `python <script_name>.py` to get the latest code changes in your environment.** You don't need to do this if you're running with VS Code's Python interactive console and debugger because imports from the local package directory will take precedence.
-7. Repeat steps until the diagnostic set can produce metrics (`.json`) and plots (`.png`)
+5. Repeat steps until the diagnostic set can produce metrics (`.json`) and plots (`.png`)
 
-## Regression Testing
-Regression testing is performed after your refactored code is able to produce metrics and plots for the diagnostic set. Regression testing ensures that a diagnostic set's metrics produced by your branch's refactored code is _reasonably_ close to `main`
+## 2. Clean up and refactor some more
 
+Objective: Implement readable and maintainable code that makes writing unit tests easier
+
+1. Refactor sub-optimal or hard to understand code 
+   * Excessive for loops, repeated logic
+2. Break up large functions into smaller, maintainable functions 
+3. Write unit tests for refactored code, if possible 
+   * `/tests/e3sm_diags` stores unit tests `.py` files
+   * `pytest` command runs unit tests and generated code coverage report (`tests_coverage_report/`)
+
+_ALTERNATIVE: Write a `TODO: ...` statement _
+   * Get back to refactoring at a later time
+   * If you are not confident in rewriting cleaner code for an implementation, skip it for now. 
+   * Additional refactoring can be risky because there is minimal unit test coverage (easy to unknowingly introduce incorrect behaviors, side-effects, etc.)
+ 
+
+## 3. Regression testing 
+_(This section is a work-in-progress)_
+
+Objective: Regression testing is performed to ensure that a diagnostic set's metrics produced by your branch's refactored code is _reasonably_ close to `main`
 
 You will be using the `auxiliary_tools/issue-658-compare-metrics.py` script, which compares the `.json` of the dev branch against `main`. Overview of this script:
   1. Takes two paths for `.json` files, one for the dev branch and the other for `main`.
@@ -68,13 +85,16 @@ You will be using the `auxiliary_tools/issue-658-compare-metrics.py` script, whi
    
 ## General Tips
 
-### VS Code
+### Set up VS Code
 1. Follow this guide for getting started with [VS Code](https://xcdat.readthedocs.io/en/stable/contributing.html#get-started) with the recommended extensions. Also grab [Remote SSH](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-ssh) to use VS Code with remote machines via SSH.
 2. If you are using VS Code, open the `e3sm_diags.code-workspace` file which automatically configures VS Code for you.
 3. Create your mamba development environment (should be done already if you followed "Getting Started")
 4. Configure VS Code with your mamba environment
    - https://code.visualstudio.com/docs/python/environments#_working-with-python-interpreters
 
-### Development and Debugging with VS Code
+
+### Efficient Development and Debugging with VS Code
 VS Code offers the ability to [debug](https://code.visualstudio.com/Docs/editor/debugging) by stepping through the code stack in real-time.
 By installing the Python extension, you will automatically have access to this feature. I use this feature a lot with test scripts that call the e3sm_diags package.
+
+![VS Code debugger](https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fdevblogs.microsoft.com%2Fpython%2Fwp-content%2Fuploads%2Fsites%2F12%2F2019%2F09%2FJustMyCodeJupyterDebug.gif&f=1&nofb=1&ipt=ba4d01054d27c2e162e3a0ad799e372b3f69de89ba115c3579f8511785553366&ipo=images)
