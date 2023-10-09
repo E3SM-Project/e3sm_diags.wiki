@@ -28,7 +28,8 @@ This is a general guide on how to refactor diagnostic sets. It will cover how to
    * Additionally, I combine test scripts with VS Code's debugging capabilities to step through the code for real-time feedback. This results in an even more efficient development experience, compared writing print/logger statements and waiting for a response.
 6. Create a draft pull request early using `cdat-migration-fy24` as the base branch
 
-## 1. Refactor CDAT Logic
+## Refactoring
+### 1. Refactor CDAT Logic
 
 Objective: Get the refactored code to successfully produce metrics `.json` and `.png` files
 
@@ -51,7 +52,7 @@ Steps:
    * **NOTE: Make sure to `python -m pip install .` if running via `python <script_name>.py` to get the latest code changes in your environment.** You don't need to do this if you're running with VS Code's Python interactive console and debugger because imports from the local package directory will take precedence.
 5. Repeat steps until the diagnostic set can produce metrics (`.json`) and plots (`.png`)
 
-## 2. Clean up and refactor some more
+### 2. Clean up and refactor some more
 
 Objective: Implement readable and maintainable code that makes writing unit tests easier
 
@@ -62,13 +63,13 @@ Objective: Implement readable and maintainable code that makes writing unit test
    * `/tests/e3sm_diags` stores unit tests `.py` files
    * `pytest` command runs unit tests and generated code coverage report (`tests_coverage_report/`)
 
-_ALTERNATIVE: Write a `TODO: ...` statement _
+**ALTERNATIVE: Write a `TODO: ...` statement **
    * Get back to refactoring at a later time
    * If you are not confident in rewriting cleaner code for an implementation, skip it for now. 
    * Additional refactoring can be risky because there is minimal unit test coverage (easy to unknowingly introduce incorrect behaviors, side-effects, etc.)
  
 
-## 3. Regression testing 
+### 3. Regression testing 
 _(This section is a work-in-progress)_
 
 Objective: Regression testing is performed to ensure that a diagnostic set's metrics produced by your branch's refactored code is _reasonably_ close to `main`
