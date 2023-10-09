@@ -28,7 +28,7 @@ This is a general guide on how to refactor diagnostic sets. It will cover how to
 
 ## Refactoring a Diagnostic Set
 
-There are three steps in this process: 1. Refactor CDAT Logic, 2. Clean up and Refactor Some More, 3. Regression Testing.
+There are three steps in this process: 1. Refactor CDAT logic, 2. Clean up and refactor some more, 3. Regression testing.
 
 ### 1. Refactor CDAT Logic
 
