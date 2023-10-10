@@ -43,7 +43,7 @@ There are three steps in this process: 1. Refactor CDAT logic, 2. Clean up and r
    * If possible, write failing unit tests beforehand to cover edge cases (test-driven development).
 3. Refactor code
    * Focus on CDAT logic with Xarray/xCDAT.
-   * Try to reuse as much code as possible. For example, general classes `dataset_xr.Dataset` and utility functions in `metrics.py`, `io.py`, `regrid.py`.
+   * Try to reuse as much code that has already been refactored. For example, general Xarray-based classes and functions (e.g., `dataset_xr.py`, `metrics.py`, `io.py`, `regrid.py`)
    * Refer to ([PR #677](https://github.com/E3SM-Project/e3sm_diags/pull/677)) for pointers.
 4. Run your test script(s) to get feedback
    * Read the stack trace, understand how new code is behaving, fix any issues
