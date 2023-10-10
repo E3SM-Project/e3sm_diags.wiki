@@ -34,20 +34,21 @@ There are three steps in this process: 1. Refactor CDAT logic, 2. Clean up and r
 
 **Objective: Refactor CDAT logic with Xarray/xCDAT and successfully produce metrics `.json` and `.png` files**
 
-1. Find the description of the diagnostic set you will be refactoring [here](https://docs.google.com/document/d/1JDTnJSCesDe55CG9EhFGGOCXOO8jwAs4-EVNzVd7UBw/edit#bookmark=id.3exx6ibw3z70).
+1. Read the description of your diagnostic set ([here](https://docs.google.com/document/d/1JDTnJSCesDe55CG9EhFGGOCXOO8jwAs4-EVNzVd7UBw/edit#bookmark=id.3exx6ibw3z70))
    * The core components of a set consist of a driver, plotter, viewer, and some utilities.
    * We'll figure out how to refactor the viewer at a later time in [#628](https://github.com/E3SM-Project/e3sm_diags/issues/628).
-2. (RECOMMENDED) Analyze the core components for any direct code or utility imports that use CDAT and make an outline
-   * [Example outline](https://github.com/E3SM-Project/e3sm_diags/issues/658)
-3. (RECOMMENDED) Plan how you will refactor the CDAT portions
-   * If possible, write failing unit tests beforehand to cover edge cases (test-driven development)
-4. Start refactoring CDAT logic with Xarray/xCDAT 
-   * Refer to the lat_lon set ([PR #677](https://github.com/E3SM-Project/e3sm_diags/pull/677)) for some guidance
-   * Try to reuse as much code as possible. For example, general classes `dataset_xr.Dataset` and utility functions in `metrics.py`, `io.py`, `regrid.py`
-5. Run your test scripts to get feedback
+2. Plan your approach to refactoring
+   * Find all imports and code related to CDAT (e.g., operations on `cdms2.TransientVariable`).
+   * Make an outline for what you need to refactor [(example)](https://github.com/E3SM-Project/e3sm_diags/issues/658).
+   * If possible, write failing unit tests beforehand to cover edge cases (test-driven development).
+3. Refactor code
+   * Focus on CDAT logic with Xarray/xCDAT.
+   * Try to reuse as much code as possible. For example, general classes `dataset_xr.Dataset` and utility functions in `metrics.py`, `io.py`, `regrid.py`.
+   * Refer to ([PR #677](https://github.com/E3SM-Project/e3sm_diags/pull/677)) for pointers.
+4. Run your test script(s) to get feedback
    * Read the stack trace, understand how new code is behaving, fix any issues
    * **NOTE: Make sure to `python -m pip install .` if running via `python <script_name>.py` to get the latest code changes in your environment.** You don't need to do this if you're running with VS Code's Python interactive console and debugger because imports from the local package directory will take precedence.
-6. Repeat steps until the diagnostic set can produce metrics (`.json`) and plots (`.png`)
+6. Repeat steps 3 and 4 until the diagnostic set can produce metrics (`.json` and `.png`)
 
 ### 2. Clean up and refactor some more
 
