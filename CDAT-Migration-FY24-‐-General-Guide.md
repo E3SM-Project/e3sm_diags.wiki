@@ -43,7 +43,7 @@ There are three steps in this process: 1. Refactor CDAT logic, 2. Clean up and r
    * If possible, write failing unit tests beforehand to cover edge cases (test-driven development)
 4. Start refactoring CDAT logic with Xarray/xCDAT 
    * Refer to the lat_lon set ([PR #677](https://github.com/E3SM-Project/e3sm_diags/pull/677)) for some guidance
-   * Reuse general classes and utilities like `dataset_xr.Dataset` and functions in `metrics.py`, `io.py`, `regrid.py`
+   * Try to reuse as much code as possible. For example, general classes `dataset_xr.Dataset` and utility functions in `metrics.py`, `io.py`, `regrid.py`
    * If it doesn't already exist, create new files to store refactored version of code (e.g., `dataset_xr.py` for `dataset.py`)
 5. Run your test scripts to get feedback
    * Read the stack trace, understand how new code is behaving, fix any issues
