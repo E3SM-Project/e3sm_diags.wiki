@@ -87,14 +87,21 @@ You will be using the `auxiliary_tools/issue-658-compare-metrics.py` script, whi
 
 ### Set up VS Code
 1. Follow this guide for getting started with [VS Code](https://xcdat.readthedocs.io/en/stable/contributing.html#get-started) with the recommended extensions. Also grab [Remote SSH](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-ssh) to use VS Code with remote machines via SSH.
-2. If you are using VS Code, open the `e3sm_diags.code-workspace` file which automatically configures VS Code for you.
-3. Create your mamba development environment (should be done already if you followed "Getting Started")
-4. Configure VS Code with your mamba environment
-   - https://code.visualstudio.com/docs/python/environments#_working-with-python-interpreters
+2. Open the `e3sm_diags.code-workspace` file 
+   * Automatically configures VS Code extensions, debugger, etc.
+3. Create your mamba development environment 
+   * Should be done already if you followed "Getting Started"
+4. VS Code -> Select Interpreter -> mamba environment
+   * https://code.visualstudio.com/docs/python/environments#_working-with-python-interpreters
 
 
 ### Efficient Development and Debugging with VS Code
 VS Code offers the ability to [debug](https://code.visualstudio.com/Docs/editor/debugging) by stepping through the code stack in real-time.
 By installing the [Python extension](https://code.visualstudio.com/docs/languages/python), you will automatically have access to this feature. I use this feature extensively to develop and debug `e3sm_diags` using test scripts.
+
+1. Make sure you open VS Code with `e3sm_diags.code-workspace`
+2. Setup breakpoints in your test script and the local e3sm_diags code 
+3. Hit F5 to run the Debugger
+4. Step through code, use Debug Console to check values of variables
 
 ![VS Code debugger](https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fdevblogs.microsoft.com%2Fpython%2Fwp-content%2Fuploads%2Fsites%2F12%2F2019%2F09%2FJustMyCodeJupyterDebug.gif&f=1&nofb=1&ipt=ba4d01054d27c2e162e3a0ad799e372b3f69de89ba115c3579f8511785553366&ipo=images)
