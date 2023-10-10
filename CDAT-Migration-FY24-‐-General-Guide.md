@@ -16,6 +16,7 @@ This is a general guide on how to refactor diagnostic sets. It will cover how to
     * Example: `git checkout -b refactor/658-lat-lon-set`
 3. Create the development conda environment for your branch
     * `mamba env create -f conda-env/dev.yml -n e3sm_diags_dev_<ISSUE#>`
+    * `mamba activate e3sm_diags_dev_<ISSUE#>`
 4. Install the local development version of `e3sm_diags` for your branch
     * `python -m pip install .`
     * This ensures supplementary files are installed (e.g., `.cfg` files).
