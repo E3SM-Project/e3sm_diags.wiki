@@ -73,16 +73,10 @@ _(This section is a work-in-progress)_
 
 **Objective: Regression testing is performed to ensure that a diagnostic set's metrics produced by your branch's refactored code is _reasonably_ close to `main`**
 
-You will be using the `auxiliary_tools/issue-658-compare-metrics.py` script, which compares the `.json` of the dev branch against `main`. Overview of this script:
-  1. Takes two paths for `.json` files, one for the dev branch and the other for `main`.
-  2. Produces an Excel sheet listing the absolute and relative differences for the metrics of each variable
-     * Relative differences are more useful in most cases because it measures the SCALE of the difference in percentage term, rather than just a raw number.
-     * Absolute diff threshold 10^-e5 (0.00001) 
-     * Relative diff threshold is 10^e-1 (0.01 -> 1%)
-  3. Pinpoint the highest differences (if any) and try debugging why this is happening 
-     * Are the metric functions producing the same outputs?
-     * Are derived variables correct? 
-   
+To get started, open up the `auxiliary_tools/template_cdat_regression_test.ipynb` notebook. The notebook contains an overview section describing how it works and how to use it.
+- PREREQUISITE: The diagnostic set's metrics stored in `.json` files in two directories (dev and `main` branch OR stable release).
+
+
 ## General Tips
 
 ### Set up VS Code
