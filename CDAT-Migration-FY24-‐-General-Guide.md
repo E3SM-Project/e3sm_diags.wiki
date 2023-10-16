@@ -69,7 +69,6 @@ ALTERNATIVE: Write a `TODO: ...` statement
  
 
 ### 3. Regression testing 
-_(This section is a work-in-progress)_
 
 **Objective: Regression testing is performed to ensure that a diagnostic set's metrics produced by your branch's refactored code is _reasonably_ close to `main`**
 
