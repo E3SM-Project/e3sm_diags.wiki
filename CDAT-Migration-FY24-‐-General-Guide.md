@@ -18,7 +18,7 @@ This is a general guide on how to refactor diagnostic sets. It will cover how to
     * `mamba env create -f conda-env/dev.yml -n e3sm_diags_dev_<ISSUE#>`
     * `mamba activate e3sm_diags_dev_<ISSUE#>`
 4. Install the local development version of `e3sm_diags` for your branch
-    * `python -m pip install .`
+    * `make install` (root of repo)
     * This ensures supplementary files are installed (e.g., `.cfg` files).
     * **WARNING, if you make any changes to supplementary files AND/OR run e3sm_diags via CLI, you must repeat this command for those changes to be reflected in your environment.**
 5. Setup testing directory
