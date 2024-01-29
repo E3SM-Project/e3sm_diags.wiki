@@ -22,7 +22,7 @@ This is a general guide on how to refactor diagnostic sets. It will cover how to
     * This ensures supplementary files are installed (e.g., `.cfg` files).
     * **WARNING, if you make any changes to supplementary files AND/OR run e3sm_diags via CLI, you must repeat this command for those changes to be reflected in your environment.**
 5. Setup testing directory
-   * `auxiliary_tools/cdat_regression_testing/<GH_ISSUE-SET_NAME>/` -> `auxiliary_tools/cdat_regression_testing/655-zonal-mean-2d/`
+   * `auxiliary_tools/cdat_regression_testing/<GH_ISSUE-SET_NAME>/`
 6. Copy test script to test directory and set it up
    * [auxiliary_tools/cdat_regression_testing/template_run_script.py](https://github.com/E3SM-Project/e3sm_diags/blob/cdat-migration-fy24/auxiliary_tools/cdat_regression_testing/template_run_script.py)
 7. Copy the regression testing notebook you need and set it up
