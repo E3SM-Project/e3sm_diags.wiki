@@ -21,11 +21,14 @@ This is a general guide on how to refactor diagnostic sets. It will cover how to
     * `python -m pip install .`
     * This ensures supplementary files are installed (e.g., `.cfg` files).
     * **WARNING, if you make any changes to supplementary files AND/OR run e3sm_diags via CLI, you must repeat this command for those changes to be reflected in your environment.**
-5. Setup a test script(s) for the set you are refactoring
-   * Running a test script provides quicker feedback with changes to the code.
-   * For example, I used [`ex1.py`](https://github.com/E3SM-Project/e3sm_diags/blob/main/examples/ex1-model_ts-vs-model_ts/ex1.py) for refactoring the lat_lon set.
-   * Additionally, I combine test scripts with VS Code's debugging capabilities to step through the code for real-time feedback. This results in an even more efficient development experience with a faster feedback-loop, compared to print statements.
-6. Create a draft pull request early using `cdat-migration-fy24` as the base branch
+5. Setup testing directory
+   * `auxiliary_tools/cdat_regression_testing/<GH_ISSUE-SET_NAME>/` -> `auxiliary_tools/cdat_regression_testing/655-zonal-mean-2d/`
+6. Copy test script to test directory and set it up
+   * [auxiliary_tools/cdat_regression_testing/template_run_script.py](https://github.com/E3SM-Project/e3sm_diags/blob/cdat-migration-fy24/auxiliary_tools/cdat_regression_testing/template_run_script.py)
+7. Copy the regression testing notebook you need and set it up
+   * If your set produces `.json` metrics files, then copy [auxiliary_tools/cdat_regression_testing/template_cdat_regression_test_json.ipynb](https://github.com/E3SM-Project/e3sm_diags/blob/cdat-migration-fy24/auxiliary_tools/cdat_regression_testing/template_cdat_regression_test_json.ipynb)
+   * If your set only produces `.nc` files, then copy [auxiliary_tools/cdat_regression_testing/template_cdat_regression_test_netcdf.ipynb](https://github.com/E3SM-Project/e3sm_diags/blob/cdat-migration-fy24/auxiliary_tools/cdat_regression_testing/template_cdat_regression_test_netcdf.ipynb)
+7. Create a draft pull request early using `cdat-migration-fy24` as the base branch
 
 ## Refactoring a Diagnostic Set
 
@@ -47,6 +50,7 @@ There are three steps in this process: 1. Refactor CDAT logic, 2. Clean up and r
    * Try to reuse as much code that has already been refactored. For example, general Xarray-based classes and functions (e.g., `dataset_xr.py`, `metrics.py`, `io.py`, `regrid.py`)
    * Refer to ([PR #677](https://github.com/E3SM-Project/e3sm_diags/pull/677)) for pointers.
 4. Run your test script(s) to get feedback
+   * [auxiliary_tools/cdat_regression_testing/template_run_script.py](https://github.com/E3SM-Project/e3sm_diags/blob/cdat-migration-fy24/auxiliary_tools/cdat_regression_testing/template_run_script.py)
    * Read the stack trace, understand how new code is behaving, fix any issues
    * **NOTE: Make sure to `python -m pip install .` if running via `python <script_name>.py` to get the latest code changes in your environment.** You don't need to do this if you're running with VS Code's Python interactive console and debugger because imports from the local package directory will take precedence.
 6. Repeat steps 3 and 4 until the diagnostic set can produce metrics (`.json` and `.png`)
@@ -72,9 +76,10 @@ ALTERNATIVE: Write a `TODO: ...` statement
 
 **Objective: Regression testing is performed to ensure that a diagnostic set's metrics produced by your branch's refactored code is _reasonably_ close to `main`**
 
-To get started, open up the `auxiliary_tools/template_cdat_regression_test.ipynb` notebook. The notebook contains an overview section describing how it works and how to use it.
-- PREREQUISITE: The diagnostic set's metrics stored in `.json` files in two directories (dev and `main` branch OR stable release).
-
+1. Run the regression testing notebook for your branch
+2. Debug branch code as neded
+3. Run test script
+4. Repeat 1-3 until the results are within reasonable closeness (tolerance 1e-5 max relative difference)
 
 ## General Tips
 
