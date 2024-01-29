@@ -28,7 +28,7 @@ This is a general guide on how to refactor diagnostic sets. It will cover how to
    * _Note, this script was already executed on the `main` branch to produce baseline results for compare your branch against._
 7. Copy the regression testing notebook(s) you need to testing directory and set it up
    * [auxiliary_tools/cdat_regression_testing/template_cdat_regression_test_netcdf.ipynb](https://github.com/E3SM-Project/e3sm_diags/blob/cdat-migration-fy24/auxiliary_tools/cdat_regression_testing/template_cdat_regression_test_netcdf.ipynb)
-   * If your set also produces `.json` metrics files, then copy [auxiliary_tools/cdat_regression_testing/template_cdat_regression_test_json.ipynb](https://github.com/E3SM-Project/e3sm_diags/blob/cdat-migration-fy24/auxiliary_tools/cdat_regression_testing/template_cdat_regression_test_json.ipynb)
+   * If your set also produces `.json` metrics files, then copy [auxiliary_tools/cdat_regression_testing/template_cdat_regression_test_json.ipynb](https://github.com/E3SM-Project/e3sm_diags/blob/cdat-migration-fy24/auxiliary_tools/cdat_regression_testing/template_cdat_regression_test_json.ipynb). The sets that dump `.json` include: lat_lon, lat_lon_land, lat_lon_river, area_mean_time_series, arm_diags, enso_diags, and qbo.
 8. Create a draft pull request early using `cdat-migration-fy24` as the base branch
 
 ## Refactoring a Diagnostic Set
