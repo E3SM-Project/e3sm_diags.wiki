@@ -79,9 +79,12 @@ ALTERNATIVE: Write a `TODO: ...` statement
 **Objective: Regression testing is performed to ensure that a diagnostic set's metrics produced by your branch's refactored code is _reasonably_ close to `main`**
 
 1. Run the regression testing notebook for your branch
-2. Debug branch code as neded
+2. Debug branch code as needed
 3. Run test script
+  - View public viewer outputs here: https://portal.nersc.gov/project/e3sm/cdat-migration-fy24/
 4. Repeat 1-3 until the results are within reasonable closeness (tolerance 1e-5 max relative difference)
+
+
 
 ## General Tips
 
