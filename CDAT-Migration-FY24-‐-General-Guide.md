@@ -81,7 +81,8 @@ ALTERNATIVE: Write a `TODO: ...` statement
 1. Run the regression testing notebook for your branch
 2. Debug branch code as needed
 3. Run test script
-   - View public viewer outputs here: https://portal.nersc.gov/project/e3sm/cdat-migration-fy24/
+   - Public web-server directory: https://portal.nersc.gov/project/e3sm/cdat-migration-fy24/
+   - `main` results viewer: https://portal.nersc.gov/project/e3sm/cdat-migration-fy24/main/viewer/
 4. Repeat 1-3 until the results are within reasonable closeness (tolerance 1e-5 max relative difference)
 
 
